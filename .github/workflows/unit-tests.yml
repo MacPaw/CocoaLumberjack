@@ -14,15 +14,15 @@ jobs:
   swiftpm:
     runs-on: macos-14
     steps:
-      - uses: maxim-lobanov/setup-xcode@v1
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
           xcode-version: ^15.2
       - uses: actions/checkout@v4
       - name: Run SwiftPM Tests
         run: swift test --enable-code-coverage --parallel
-      - uses: sersoft-gmbh/swift-coverage-action@v4
+      - uses: sersoft-gmbh/swift-coverage-action@33c46a78bc78e0746a3d9fe2f5372a47736399b4 # v4.0.0
         id: coverage-files
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4.6.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ${{ join(fromJSON(steps.coverage-files.outputs.files), ',') }}
@@ -46,7 +46,7 @@ jobs:
             platform: macOS
             skip-testing: 'OS X Tests/DDFileLoggerPerformanceTests'
     steps:
-      - uses: maxim-lobanov/setup-xcode@v1
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
           xcode-version: ^15.2
       - name: Determine Xcode destination
@@ -66,7 +66,7 @@ jobs:
           esac
           echo "destination=${DESTINATION}" >> "${GITHUB_OUTPUT}"
       - uses: actions/checkout@v4
-      - uses: sersoft-gmbh/xcodebuild-action@v3
+      - uses: sersoft-gmbh/xcodebuild-action@0ca4718a95614a09f11d8a588970a1ccc4c77619 # v3.2.0
         with:
           project: Tests/Tests.xcodeproj
           scheme: ${{ matrix.scheme }}
@@ -76,9 +76,9 @@ jobs:
           parallel-testing-enabled: true
           build-settings: GCC_GENERATE_TEST_COVERAGE_FILES=YES
           action: test
-      - uses: sersoft-gmbh/swift-coverage-action@v4
+      - uses: sersoft-gmbh/swift-coverage-action@33c46a78bc78e0746a3d9fe2f5372a47736399b4 # v4.0.0
         id: coverage-files
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4.6.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ${{ join(fromJSON(steps.coverage-files.outputs.files), ',') }}

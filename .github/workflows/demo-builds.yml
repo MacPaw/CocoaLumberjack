@@ -40,11 +40,11 @@ jobs:
           - UniversalApp
           - WebServerIPhone
     steps:
-      - uses: maxim-lobanov/setup-xcode@v1
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
           xcode-version: ^15.2
       - uses: actions/checkout@v4
-      - uses: sersoft-gmbh/xcodebuild-action@v3
+      - uses: sersoft-gmbh/xcodebuild-action@0ca4718a95614a09f11d8a588970a1ccc4c77619 # v3.2.0
         with:
           workspace: Demos/Demos.xcworkspace
           scheme: ${{ matrix.scheme }}
