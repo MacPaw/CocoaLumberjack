@@ -49,6 +49,11 @@ jobs:
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: ^16.0
+      - name: Install simulator platform
+        if: matrix.platform != 'macOS'
+        env:
+          PLATFORM: ${{ matrix.platform == 'iPadOS' && 'iOS' || matrix.platform }}
+        run: xcodebuild -downloadPlatform "${PLATFORM}"
       - name: Determine Xcode destination
         id: xcode-destination
         env:
