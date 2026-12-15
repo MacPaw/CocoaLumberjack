@@ -12,11 +12,11 @@ env:
 
 jobs:
   static-lib:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: ^15.2
+          xcode-version: ^16.0
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: sersoft-gmbh/xcodebuild-action@0ca4718a95614a09f11d8a588970a1ccc4c77619 # v3.2.0
         with:
@@ -26,7 +26,7 @@ jobs:
           action: build
 
   dynamic-lib:
-    runs-on: macos-14
+    runs-on: macos-15
     strategy:
       matrix:
         scheme:
@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: ^15.2
+          xcode-version: ^16.0
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: sersoft-gmbh/xcodebuild-action@0ca4718a95614a09f11d8a588970a1ccc4c77619 # v3.2.0
         with:
@@ -45,5 +45,8 @@ jobs:
           scheme: ${{ matrix.scheme }}
           configuration: Release
           action: build
+          # BUILD_LIBRARY_FOR_DISTRIBUTION (Configs/Module-Shared.xcconfig) also applies to these apps; Xcode 16+
+          # then fails verifying the module interface it emits for main.swift's top-level code.
+          build-settings: SWIFT_EMIT_MODULE_INTERFACE=NO
         # watchOS builds seems to fail as of Xcode 11.4...
         continue-on-error: ${{ matrix.scheme == 'watchOSSwiftIntegration' }}

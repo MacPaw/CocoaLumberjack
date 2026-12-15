@@ -12,11 +12,11 @@ env:
 
 jobs:
   swiftpm:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: ^15.2
+          xcode-version: ^16.0
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Run SwiftPM Tests
         run: swift test --enable-code-coverage --parallel
@@ -28,7 +28,7 @@ jobs:
           files: ${{ join(fromJSON(steps.coverage-files.outputs.files), ',') }}
 
   xcode:
-    runs-on: macos-14
+    runs-on: macos-26
     strategy:
       matrix:
         scheme: [ Swift Tests ]
@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: ^15.2
+          xcode-version: ^26.0
       - name: Determine Xcode destination
         id: xcode-destination
         env:
@@ -57,10 +57,10 @@ jobs:
           DESTINATION=''
           case "${PLATFORM}" in
             'macOS')    DESTINATION='platform=macOS';;
-            'iOS')      DESTINATION='platform=iOS Simulator,OS=latest,name=iPhone 15 Pro';;
-            'iPadOS')   DESTINATION='platform=iOS Simulator,OS=latest,name=iPad Pro (11-inch) (4th generation)';;
-            'tvOS')     DESTINATION='platform=tvOS Simulator,OS=latest,name=Apple TV 4K (3rd generation)';;
-            'watchOS')  DESTINATION='platform=watchOS Simulator,OS=latest,name=Apple Watch Series 9 (45mm)';;
+            'iOS')      DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro';;
+            'iPadOS')   DESTINATION='platform=iOS Simulator,name=iPad Pro 11-inch (M5)';;
+            'tvOS')     DESTINATION='platform=tvOS Simulator,name=Apple TV 4K (3rd generation)';;
+            'watchOS')  DESTINATION='platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)';;
             'visionOS') DESTINATION='platform=visionOS Simulator,OS=latest,name=Apple Vision Pro';;
             *) echo "::error title=Unknown platform!::Unknown platform: ${PLATFORM}" && exit 1;;
           esac
