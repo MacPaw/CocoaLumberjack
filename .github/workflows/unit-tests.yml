@@ -65,6 +65,21 @@ jobs:
             *) echo "::error title=Unknown platform!::Unknown platform: ${PLATFORM}" && exit 1;;
           esac
           echo "destination=${DESTINATION}" >> "${GITHUB_OUTPUT}"
+          echo "device=${DESTINATION##*name=}" >> "${GITHUB_OUTPUT}"
+      # macos-26 runners sometimes start with CoreSimulator not yet loaded, so
+      # xcodebuild sees no simulators and fails to resolve the destination.
+      - name: Wait for simulator
+        if: matrix.platform != 'macOS'
+        env:
+          DEVICE: ${{ steps.xcode-destination.outputs.device }}
+        run: |
+          for _ in $(seq 1 30); do
+            xcrun simctl list devices available | grep -qF "${DEVICE} (" && exit 0
+            sleep 5
+          done
+          xcrun simctl list devices available
+          echo "::error title=Simulator not found::${DEVICE}"
+          exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: sersoft-gmbh/xcodebuild-action@0ca4718a95614a09f11d8a588970a1ccc4c77619 # v3.2.0
         with:
